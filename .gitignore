@@ -1,4 +1,5 @@
 .env
+.env.prod
 scratch
 __pycache__
 .venv

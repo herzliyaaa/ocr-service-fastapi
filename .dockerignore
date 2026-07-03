@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Git and editor
+.git/
+.gitignore
+.vscode/
+
+# Local runtime files
+.env
+.env.*
+*.log
+uploads/
+scratch/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db

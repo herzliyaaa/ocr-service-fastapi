@@ -31,6 +31,10 @@ def create_app() -> FastAPI:
         backfill_bill_statuses()
         sync_bills_from_scans(list_scans())
 
+    @app.get("/health", tags=["health"])
+    def health_check():
+        return {"status": "ok"}
+
     app.include_router(ocr_router)
     app.include_router(scan_router)
     app.include_router(bills_router)

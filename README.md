@@ -60,6 +60,60 @@ Open Swagger here:
 http://127.0.0.1:8000/docs
 ```
 
+## Production Deployment With Docker
+
+This repo includes a production-oriented Docker setup with:
+
+- `Dockerfile` for the FastAPI app image
+- `docker-compose.prod.yml` for API + MongoDB orchestration
+- `.env.prod.example` as the production environment template
+- `.dockerignore` for smaller and safer image builds
+
+### 1. Create production env file
+
+Copy the example and edit secrets:
+
+```bash
+cp .env.prod.example .env.prod
+```
+
+Set strong values for:
+
+- `MONGO_INITDB_ROOT_PASSWORD`
+- `SECRET_KEY`
+- `MASTER_PASSWORD`
+
+### 2. Build and run in detached mode
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+```
+
+### 3. Check status and logs
+
+```bash
+docker compose -f docker-compose.prod.yml ps
+docker compose -f docker-compose.prod.yml logs -f api
+```
+
+### 4. Access API
+
+- API root: `http://<server-ip>:8000`
+- Swagger: `http://<server-ip>:8000/docs`
+- Health: `http://<server-ip>:8000/health`
+
+### 5. Stop services
+
+```bash
+docker compose -f docker-compose.prod.yml down
+```
+
+To stop and remove volumes too (deletes Mongo data):
+
+```bash
+docker compose -f docker-compose.prod.yml down -v
+```
+
 ## Structure
 
 - `app/main.py` - FastAPI app factory and router registration
