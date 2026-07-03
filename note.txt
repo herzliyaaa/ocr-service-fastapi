@@ -1,0 +1,33 @@
+Simple User Flow
+
+1. Start with OCR upload.
+The user uploads a bill image to POST /ocr, reviews the parsed bill name, amount, date, and line items, then saves it with POST /scans/save.
+
+2. System auto-generates records.
+On save, the app creates transactions from the scanned items and also creates or updates a bill record in GET /bills behind the scenes.
+
+3. User reviews the bill.
+The user opens GET /bills or GET /bills/{bill_id} to see the bill total, linked transaction IDs, transaction count, and remaining balance.
+
+4. User assigns payees.
+The user uses POST /assignments/transactions or filters transactions with GET /transactions?payeeName=... to assign and review items by payee.
+
+5. User fixes missing items manually.
+If OCR missed an item, the user creates the missing transaction with POST /transactions, then attaches it to the bill with POST /bills/{bill_id}/transactions.
+
+Final verification.
+The user checks GET /transactions/summary?payeeName=... and GET /scans/{scan_id}/summary to confirm totals, counts, and balances are correct.
+
+Different Scenarios
+
+- Clean scan, no missing items.
+Upload image, save scan, bill is auto-created, then assign payees and verify totals.
+
+- Scan misses one item.
+Upload image, save scan, auto bill is created, create the missing transaction manually, attach it to the bill, then recheck the bill summary.
+
+- Manual bill entry only.
+Skip OCR, create a bill directly with POST /bills, then manually add transactions to it with POST /bills/{bill_id}/transactions.
+
+- Payee review workflow.
+Use GET /transactions?payeeName=... to filter one payee’s items, then use the summary endpoint to confirm that payee’s total and item count.
