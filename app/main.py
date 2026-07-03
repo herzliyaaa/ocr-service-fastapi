@@ -5,7 +5,6 @@ from app.core.database import init_database
 from app.routers.assignment import router as assignment_router
 from app.routers.bills import router as bills_router
 from app.routers.guest import router as guest_router
-from app.routers.ocr import router as ocr_router
 from app.routers.scan import router as scan_router
 from app.routers.password import router as password_router
 from app.routers.payee import router as payee_router
@@ -35,7 +34,10 @@ def create_app() -> FastAPI:
     def health_check():
         return {"status": "ok"}
 
-    app.include_router(ocr_router)
+    if settings.ocr_enabled:
+        from app.routers.ocr import router as ocr_router
+
+        app.include_router(ocr_router)
     app.include_router(scan_router)
     app.include_router(bills_router)
     app.include_router(guest_router)

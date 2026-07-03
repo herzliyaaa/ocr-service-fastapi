@@ -83,6 +83,12 @@ Set strong values for:
 - `SECRET_KEY`
 - `MASTER_PASSWORD`
 
+If this server is mainly for viewing and transaction management, keep OCR disabled:
+
+- `OCR_ENABLED=false`
+
+That skips registering the OCR endpoint at startup, which avoids loading the PaddleOCR stack on a small 1 GB RAM server.
+
 ### 2. Build and run in detached mode
 
 ```bash

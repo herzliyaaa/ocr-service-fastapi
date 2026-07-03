@@ -30,6 +30,8 @@ services:
         condition: service_healthy
     env_file:
       - .env.prod
+    environment:
+      OCR_ENABLED: ${OCR_ENABLED:-false}
     ports:
       - "8000:8000"
     volumes:
